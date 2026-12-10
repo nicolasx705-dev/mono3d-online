@@ -1,178 +1,162 @@
-# Liga dos Babacas 3D EDITION REMAKE REMASTERED - MOBA 3D Multiplayer
+# Liga dos Babacas 3D EDITION REMAKE REMASTERED
 
-Versão online do seu jogo Mono3D (LÖVR) portada para **Godot 4.3+** com multiplayer via ENet.
+**Protótipo jogável (3x3)** — MOBA 3D single-player com bots, torres, nexus e minions.
 
-## 🎮 Características
+---
 
-- **4 Heróis**: Mono, Luminha, Jaj, Masqueico (modelos .glb originais)
-- **Mapa completo**: 3 lanes, torres, nexus, minions (ondas a cada 22s)
-- **Matinhos (Bushes)**: Fog of war determinístico (portado do bush.lua)
-- **Habilidades Q/W/E/R**: Com cooldown, mana, ranks (1-5), passivas
-- **Teteu**: Passiva secreta Mono + Masqueico (evento multiplayer único)
-- **IA dos Bots**: Last-hit, roam, recall <30% HP, skills vs campeões
-- **Multiplayer**: Listen Server (ENet) - um host, até 9 clientes
-- **Export Web**: Jogue no browser (WebAssembly)
+## 🎮 Visão Geral
 
-## 📁 Estrutura
+Versão prototype do seu jogo Mono3D portada para **Godot 4.3+**. Roda direto no Editor (F5 na cena `Proto.tscn`).
+
+**3 Heróis jogáveis:**
+| Herói | Papel | Estilo |
+|-------|-------|--------|
+| **Mono** | Atirador (ADC) | Range 9.0, Góticas passivas, skills de controle/área |
+| **Luma** | Assassina | Alta mobilidade, charm, burst, reset de CDs no abate |
+| **Masqueico** | Lutador | Melee, sustain, shields, controle de área |
+
+---
+
+## 🗺️ Mapa (Arena 3x3)
+
+```
+Time Azul (esquerda)          Time Vermelho (direita)
+[ Nexus ] —— [ Torre ] —— [ Lane 3x3 ] —— [ Torre ] —— [ Nexus ]
+```
+
+- **Arena**: 80x30 unidades (X=±40, Z=±15)
+- **Lane central**: faixa 12u de largura
+- **Nexus**: 3200 HP, raio 2.4
+- **Torres**: 1600 HP, range 13, ataque à distância
+- **Minions**: spawn a cada 18s, 3 por onda por time
+
+---
+
+## ⚔️ Controles (Em Jogo)
+
+| Input | Ação |
+|-------|------|
+| **Botão Direito** | Mover / Atacar alvo clicado |
+| **Botão Esquerdo** | Ataque-mover (move e ataca inimigos no caminho) |
+| **A** | Ataque-mover (mesmo do botão esquerdo) |
+| **S** | Parar |
+| **Q / W / E / R** | Habilidades (miram no mouse) |
+| **Esc** | Reiniciar partida |
+
+---
+
+## 🤖 Bots & IA
+
+- **Aliados (2)**: Escolhem alvos, usam skills, fogem se <30% HP
+- **Inimigos (3)**: Mesmo comportamento, protegem torres/nexus
+- **Target priority**: Minions > Heróis > Torres/Nexus (ajustável por `minion_first`)
+
+---
+
+## 📁 Estrutura Principal
 
 ```
 mono3d_online/
-├── project.godot              # Config do projeto
-├── export_presets.cfg         # Preset Web export
-├── assets/
-│   ├── models/                # .glb originais (toothy, luminha, jaj, masqueico)
-│   ├── textures/              # map.jpg, collision.png
-│   ├── ui/                    # Portraits, ícones skills
-│   └── environments/          # Sky + Environment
+├── project.godot
 ├── scenes/
-│   ├── Main.tscn              # Entry point (autoloads + Menu/Map)
-│   ├── Menu.tscn              # Seleção de herói + Host/Join
-│   ├── Map.tscn               # Mapa do jogo
-│   ├── Hero.tscn              # Template herói
-│   ├── Tower.tscn             # Torre
-│   ├── Minion.tscn            # Minion
-│   ├── Nexus.tscn             # Nexus
-│   ├── Projectile.tscn        # Projéteis
-│   ├── Bush.tscn              # Matinho
-│   └── AoEEffect.tscn         # Áreas de efeito
+│   ├── Proto.tscn          # ← CENA PRINCIPAL (F5 aqui)
+│   ├── Main.tscn           # (vazio, legacy)
+│   └── Hero.tscn           # Template herói
 ├── scripts/
-│   ├── core/
-│   │   ├── HeroData.gd        # Stats/heróis (abilities.lua + aidata.lua)
-│   │   ├── MapData.gd         # Mapa, lanes, colisão, bushes (world.lua + bush.lua)
-│   │   └── AbilitySystem.gd   # Q/W/E/R + Teteu (abilities.lua + teteu.lua)
-│   ├── network/
-│   │   ├── NetworkManager.gd  # ENet host/join, RPCs, state sync
-│   │   └── GameState.gd       # Estado autoritativo (heróis, minions, torres)
-│   └── gameplay/
-│       ├── MenuController.gd  # Menu UI + network panel
-│       ├── MapController.gd   # Spawn visual, camera, input
-│       ├── HeroController.gd  # Movimento, skills, previsão cliente
-│       ├── Tower.gd           # IA torre
-│       ├── Minion.gd          # IA minion (lane, target, attack)
-│       ├── Nexus.gd           # IA nexus
-│       ├── Projectile.gd      # Projéteis (homing, bounce, explosive)
-│       ├── Bush.gd            # Matinho animado + fog of war
-│       └── AoEEffect.gd       # Áreas de efeito expandindo
+│   └── proto/
+│       ├── Game.gd         # Lógica principal (arena, spawn, waves, input)
+│       ├── Hero.gd         # Herói (movimento, skills, CDs, passivas)
+│       ├── HeroDB.gd       # Stats dos 3 heróis (modelos .obj + texturas)
+│       ├── Unit.gd         # Base: minion, torre, nexus, herói
+│       ├── Proj.gd         # Projéteis (homing, skillshots, aoe)
+│       ├── Hud.gd          # UI: vida, mana, CDs, kills, msg de fim
+│       └── SelectScreen.gd # Tela de escolha de herói
+├── assets/
+│   └── models/heroes/
+│       ├── mono.obj/.jpg/.png
+│       ├── luma.obj/.jpg
+│       └── masq.obj/.jpg
 ```
+
+---
 
 ## 🚀 Como Rodar
 
-### 1. Abra no Godot 4.3+
-```
-Godot 4.3+ → Import → Selecione a pasta "mono3d_online"
-```
+1. **Godot 4.3+** → Import → Selecione pasta `mono3d_online`
+2. **FileSystem** → `scenes/Proto.tscn` → **F5** (Play)
+3. **Tela de seleção** → Clique num herói → Jogo inicia
 
-### 2. Configure os Assets
-Os modelos `.glb` já estão em `assets/models/`. Se quiser usar os originais do LÖVR:
+**Autoteste (headless):**
 ```bash
-# Copie seus .glb para assets/models/
-cp /caminho/para/seus/*.glb assets/models/
+# Linux/Mac
+PROTO_AUTOTEST=mono godot --headless --scene res://scenes/Proto.tscn
+
+# Windows PowerShell
+$env:PROTO_AUTOTEST="mono"; godot --headless --scene res://scenes/Proto.tscn
 ```
 
-### 3. Teste Local (Single Player / Treino)
-1. Abra a cena `Main.tscn`
-2. Pressione **F5** (Play)
-3. No menu: clique num herói → **TREINO (Espaço)** para arena
-4. Controles: WASD mover, Q/W/E/R skills, Click esquerdo ataque, Y camera livre, Esc menu
+---
 
-### 4. Multiplayer LAN (Listen Server)
+## 🔧 Ajustes Rápidos
 
-**Host (quem cria a partida):**
-1. No menu: digite seu nome → **HOSTEAR PARTIDA**
-2. Aguarde jogadores conectarem
-3. Escolha herói → **JOGAR**
-
-**Clients (quem entra):**
-1. No menu: digite seu nome → IP do host (ex: `192.168.1.50`) → **CONECTAR**
-2. Escolha herói → **JOGAR**
-
-> **Dica**: Porta padrão `7777` (UDP). Configure port forward no roteador se jogarem pela internet.
-
-### 5. Export Web (Jogar no Browser)
-
-1. **Project → Export** → Selecione preset **"Web"**
-2. **Export Project** → Pasta `export/web/`
-3. Sirva com servidor HTTPS (necessário para WebAssembly + SharedArrayBuffer):
-```bash
-cd export/web
-python3 -m http.server 8080
-# Ou use: npx serve -s -l 8080
-```
-4. Acesse `https://localhost:8080` (ou seu IP local)
-5. **Importante**: Use `mkcert` para gerar certificado local HTTPS:
-```bash
-mkcert -install
-mkcert localhost 127.0.0.1 ::1
-# Sirva com: npx serve -s -l 8080 --ssl-cert localhost.pem --ssl-key localhost-key.pem
+**HeroDB.gd** — stats, skills, modelo, yaw, height:
+```gdscript
+"mono": {
+    "hp": 700.0, "mana": 300.0, "dmg": 52.0, "range": 9.0,
+    "speed": 6.2, "interval": 0.9, "ranged": true,
+    "skills": [ { "name": "Osso", "type": "skillshot", ... }, ... ]
+}
 ```
 
-## 🎯 Controles (Em Jogo)
-
-| Tecla | Ação |
-|-------|------|
-| **WASD** | Mover |
-| **Q / W / E / R** | Habilidades |
-| **Click Esquerdo** | Ataque básico (mira no mouse) |
-| **F** | Jaj: Troca Água/Cachaça |
-| **T** | Mono: Teteu (se Masqueico por perto) |
-| **= / -** | Up/Down rank skills |
-| **H** | Auto-dano (teste cura/escudo) |
-| **Y** | Camera livre ↔ Travada no herói |
-| **Setas / Espaço** | Modo espectar (quando morto) |
-| **Esc** | Voltar ao menu |
-
-## 🔧 Arquitetura de Rede
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                    HOST (Listen Server)                 │
-│  ┌─────────────────────────────────────────────────┐   │
-│  │ GameState (Autoritativo - 60 FPS physics)       │   │
-│  │ • Heróis, Minions, Torres, Nexus, Projéteis     │   │
-│  │ • Colisão, IA, Spawn waves, Vitória             │   │
-│  └─────────────────────────────────────────────────┘   │
-│                         │                               │
-│                    ENet UDP (20-30 Hz)                  │
-│                         │                               │
-│  ┌─────────────────────────────────────────────────┐   │
-│  │ HeroController (Local Player - Previsão)        │   │
-│  │ • Input imediato → RPC para server              │   │
-│  │ • Reconciliação via state_received              │   │
-│  └─────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────┘
-                         │
-                    Internet/LAN
-                         │
-┌─────────────────────────────────────────────────────────┐
-│                      CLIENTS                            │
-│  • HeroController (Local Player - Previsão)             │
-│  • Recebe state_received → interpola entidades remotas  │
-│  • Render local apenas                                  │
-└─────────────────────────────────────────────────────────┘
+**Game.gd** — constantes de arena:
+```gdscript
+const ARENA_X := 40.0
+const ARENA_Z := 15.0
+# Wave interval: 18.0s (linha 418)
 ```
 
-## 📦 Próximos Passos (Sugestões)
+---
 
-1. **Rollback Netcode**: Substitua state sync por `godot-ggpo` para competitivo
-2. **Matchmaking**: Integre Nakama ou Matchbox para salas automáticas
-3. **Reconexão**: Salve `GameState` em arquivo → reconecta e restaura
-4. **Spectate/Replay**: Grave ticks do `GameState` → replay determinístico
-5. **Balance**: Ajuste stats em `HeroData.gd` (já rank 1-5)
-6. **Skins/Visuals**: Adicione variações nos modelos `.glb`
+## 📦 Assets Necessários
+
+Coloque em `assets/models/heroes/`:
+```
+mono.obj          + mono_basecolor.jpg + mono_normal.png
+luma.obj          + luma_basecolor.jpg + luma_normal.jpg
+masq.obj          + masq_basecolor.jpg + masq_normal.jpg
+```
+
+*(Os modelos originais .glb do LÖVR não são usados aqui — usa .obj + texturas)*
+
+---
+
+## 🧱 Código Legado (Não Usado)
+
+O projeto contém o código completo de **multiplayer (ENet listen server)** nas pastas:
+- `scripts/core/` — HeroData, MapData, AbilitySystem
+- `scripts/network/` — NetworkManager, GameState (autoritative)
+- `scripts/gameplay/` — HeroController, MapController, etc.
+- `scenes/` — Menu.tscn, Map.tscn, Tower.tscn, Minion.tscn, etc.
+
+**Não estão conectados ao Proto.tscn atual.** Servem como base para futura versão online.
+
+---
 
 ## 🐛 Troubleshooting
 
 | Problema | Solução |
 |----------|---------|
-| "Collision shape empty" | Verifique se `collision.png` está em `assets/textures/` |
-| Modelo não carrega | Confira se `.glb` tem `AnimationPlayer` com anims `idle`/`walk` |
-| Multiplayer não conecta | Firewall UDP 7777; teste `ping` entre máquinas |
-| Web export falha | Use HTTPS + headers COEP/COOP (já no `export_presets.cfg`) |
-| Lag alto | Reduza `tick_rate` no `NetworkManager` (padrão 20Hz) |
+| Modelo não aparece | Confira `.obj` + texturas em `assets/models/heroes/` |
+| Modelo de lado errado | Ajuste `yaw` no `HeroDB.gd` (graus) |
+| Tamanho errado | Ajuste `height` no `HeroDB.gd` |
+| Erro de textura normal | Verifique `normal_ext` (png/jpg) no `HeroDB.gd` |
+| Minions não spawnam | Verifique se `started == true` e `wave_t` roda no `_process` |
+
+---
 
 ## 📄 Licença
 
-Projeto pessoal para jogar com amigos. Assets originais do seu jogo Mono3D.
+Projeto pessoal para jogar com amigos. Assets originais do seu jogo Mono3D (LÖVR).
 
 ---
 
