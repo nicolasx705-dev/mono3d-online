@@ -1,4 +1,4 @@
-# Mono3D Online - MOBA 3D Multiplayer
+# Liga dos Babacas 3D EDITION REMAKE REMASTERED - MOBA 3D Multiplayer
 
 Versão online do seu jogo Mono3D (LÖVR) portada para **Godot 4.3+** com multiplayer via ENet.
 

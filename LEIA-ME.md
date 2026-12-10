@@ -1,4 +1,4 @@
-# Mono3D – protótipo jogável (3x3)
+# Liga dos Babacas 3D EDITION REMAKE REMASTERED – protótipo jogável (3x3)
 
 Abra no Godot 4.6+ e aperte F5 (cena principal: scenes/Proto.tscn).
 
