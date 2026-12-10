@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://bdqi6ph87h0p0"]
+
+[ext_resource type="Script" uid="uid://ek61b6mue57v" path="res://scripts/gameplay/MenuController.gd" id="1_menu"]
+
+[node name="Menu" type="Control" unique_id=8122767]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1122303250]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.06, 0.12, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1404184842]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 400.0
+offset_bottom = -200.0
+theme_override_colors/font_color = Color(0.95, 0.85, 1, 1)
+text = "LIGA DOS BABACAS 3D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="." unique_id=530434508]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -190.0
+offset_right = 300.0
+offset_bottom = -160.0
+theme_override_colors/font_color = Color(0.8, 0.75, 0.9, 0.9)
+text = "Versão Online - Escolha seu Herói"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroCards" type="HBoxContainer" parent="." unique_id=351614459]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -80.0
+offset_right = 500.0
+offset_bottom = 120.0
+alignment = 1
+
+[node name="Card1" type="PanelContainer" parent="HeroCards" unique_id=499899918]
+custom_minimum_size = Vector2(190, 200)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HeroCards/Card1" unique_id=2072301978]
+layout_mode = 2
+
+[node name="HeroName" type="Label" parent="HeroCards/Card1/VBox" unique_id=634655074]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.7, 1, 1)
+text = "Mono"
+horizontal_alignment = 1
+
+[node name="PreviewContainer" type="PanelContainer" parent="HeroCards/Card1/VBox" unique_id=831895732]
+custom_minimum_size = Vector2(170, 120)
+layout_mode = 2
+
+[node name="ModelRoot" type="Node3D" parent="HeroCards/Card1/VBox/PreviewContainer" unique_id=713209134]
+
+[node name="Stats" type="VBoxContainer" parent="HeroCards/Card1/VBox" unique_id=1469037074]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="HeroCards/Card1/VBox/Stats" unique_id=1735709342]
+layout_mode = 2
+text = "VIDA: 620"
+
+[node name="DmgLabel" type="Label" parent="HeroCards/Card1/VBox/Stats" unique_id=242736830]
+layout_mode = 2
+text = "DANO: 46"
+
+[node name="RangeLabel" type="Label" parent="HeroCards/Card1/VBox/Stats" unique_id=1159177433]
+layout_mode = 2
+text = "ALCANCE: 3.8"
+
+[node name="SelectBtn" type="Button" parent="HeroCards/Card1/VBox" unique_id=279688361]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "SELECIONAR"
+
+[node name="Card2" type="PanelContainer" parent="HeroCards" unique_id=647764927]
+custom_minimum_size = Vector2(190, 200)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HeroCards/Card2" unique_id=1637398922]
+layout_mode = 2
+
+[node name="HeroName" type="Label" parent="HeroCards/Card2/VBox" unique_id=972579051]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 1, 0.8, 1)
+text = "Luminha"
+horizontal_alignment = 1
+
+[node name="PreviewContainer" type="PanelContainer" parent="HeroCards/Card2/VBox" unique_id=1331940019]
+custom_minimum_size = Vector2(170, 120)
+layout_mode = 2
+
+[node name="ModelRoot" type="Node3D" parent="HeroCards/Card2/VBox/PreviewContainer" unique_id=267849410]
+
+[node name="Stats" type="VBoxContainer" parent="HeroCards/Card2/VBox" unique_id=2071034242]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="HeroCards/Card2/VBox/Stats" unique_id=293298842]
+layout_mode = 2
+text = "VIDA: 520"
+
+[node name="DmgLabel" type="Label" parent="HeroCards/Card2/VBox/Stats" unique_id=945074626]
+layout_mode = 2
+text = "DANO: 42"
+
+[node name="RangeLabel" type="Label" parent="HeroCards/Card2/VBox/Stats" unique_id=1567225949]
+layout_mode = 2
+text = "ALCANCE: 4.2"
+
+[node name="SelectBtn" type="Button" parent="HeroCards/Card2/VBox" unique_id=744908688]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "SELECIONAR"
+
+[node name="Card3" type="PanelContainer" parent="HeroCards" unique_id=1984707658]
+custom_minimum_size = Vector2(190, 200)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HeroCards/Card3" unique_id=320563681]
+layout_mode = 2
+
+[node name="HeroName" type="Label" parent="HeroCards/Card3/VBox" unique_id=177670792]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.4, 1)
+text = "Jaj"
+horizontal_alignment = 1
+
+[node name="PreviewContainer" type="PanelContainer" parent="HeroCards/Card3/VBox" unique_id=1485823695]
+custom_minimum_size = Vector2(170, 120)
+layout_mode = 2
+
+[node name="ModelRoot" type="Node3D" parent="HeroCards/Card3/VBox/PreviewContainer" unique_id=1320691127]
+
+[node name="Stats" type="VBoxContainer" parent="HeroCards/Card3/VBox" unique_id=1905846517]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="HeroCards/Card3/VBox/Stats" unique_id=1745657964]
+layout_mode = 2
+text = "VIDA: 580"
+
+[node name="DmgLabel" type="Label" parent="HeroCards/Card3/VBox/Stats" unique_id=1902001955]
+layout_mode = 2
+text = "DANO: 48"
+
+[node name="RangeLabel" type="Label" parent="HeroCards/Card3/VBox/Stats" unique_id=1997710275]
+layout_mode = 2
+text = "ALCANCE: 3.6"
+
+[node name="SelectBtn" type="Button" parent="HeroCards/Card3/VBox" unique_id=2066029053]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "SELECIONAR"
+
+[node name="Card4" type="PanelContainer" parent="HeroCards" unique_id=996997905]
+custom_minimum_size = Vector2(190, 200)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HeroCards/Card4" unique_id=1872769165]
+layout_mode = 2
+
+[node name="HeroName" type="Label" parent="HeroCards/Card4/VBox" unique_id=1733699630]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5, 0.7, 1)
+text = "Masqueico"
+horizontal_alignment = 1
+
+[node name="PreviewContainer" type="PanelContainer" parent="HeroCards/Card4/VBox" unique_id=247780915]
+custom_minimum_size = Vector2(170, 120)
+layout_mode = 2
+
+[node name="ModelRoot" type="Node3D" parent="HeroCards/Card4/VBox/PreviewContainer" unique_id=21180246]
+
+[node name="Stats" type="VBoxContainer" parent="HeroCards/Card4/VBox" unique_id=325945667]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="HeroCards/Card4/VBox/Stats" unique_id=1539172701]
+layout_mode = 2
+text = "VIDA: 650"
+
+[node name="DmgLabel" type="Label" parent="HeroCards/Card4/VBox/Stats" unique_id=1060116601]
+layout_mode = 2
+text = "DANO: 52"
+
+[node name="RangeLabel" type="Label" parent="HeroCards/Card4/VBox/Stats" unique_id=192030947]
+layout_mode = 2
+text = "ALCANCE: 3.4"
+
+[node name="SelectBtn" type="Button" parent="HeroCards/Card4/VBox" unique_id=385945022]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "SELECIONAR"
+
+[node name="Buttons" type="HBoxContainer" parent="." unique_id=1322223859]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = 160.0
+offset_right = 310.0
+offset_bottom = 220.0
+alignment = 1
+
+[node name="PlayBtn" type="Button" parent="Buttons" unique_id=522922728]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "JOGAR - Mapa Completo (Enter)"
+
+[node name="TrainBtn" type="Button" parent="Buttons" unique_id=1597001565]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+text = "TREINO - Arena (Espaço)"
+
+[node name="Hint" type="Label" parent="." unique_id=1533214545]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.0
+offset_top = 293.0
+offset_right = 288.0
+offset_bottom = 323.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.7, 0.65, 0.85, 0.9)
+text = "Setas / 1-4 escolhem  |  Enter = Jogar  |  Espaço = Treino  |  Esc = Sair"
+horizontal_alignment = 1
+
+[node name="NetworkPanel" type="PanelContainer" parent="." unique_id=1288557827]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -100.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="VBox" type="VBoxContainer" parent="NetworkPanel" unique_id=1013371553]
+layout_mode = 2
+
+[node name="HostBtn" type="Button" parent="NetworkPanel/VBox" unique_id=1994957899]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "HOSTEAR PARTIDA (Porta 7777)"
+
+[node name="JoinContainer" type="HBoxContainer" parent="NetworkPanel/VBox" unique_id=781799497]
+layout_mode = 2
+
+[node name="IPField" type="LineEdit" parent="NetworkPanel/VBox/JoinContainer" unique_id=1821458327]
+custom_minimum_size = Vector2(250, 36)
+layout_mode = 2
+placeholder_text = "IP do Host (ex: 192.168.1.50)"
+
+[node name="JoinBtn" type="Button" parent="NetworkPanel/VBox/JoinContainer" unique_id=300966407]
+custom_minimum_size = Vector2(120, 36)
+layout_mode = 2
+text = "CONECTAR"
+
+[node name="NameField" type="LineEdit" parent="NetworkPanel/VBox" unique_id=105497618]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+placeholder_text = "Seu nome"
+
+[node name="StatusLabel" type="Label" parent="NetworkPanel/VBox" unique_id=639648286]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.7, 0.9, 1)
+text = "Desconectado"
+horizontal_alignment = 1

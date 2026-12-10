@@ -1,0 +1,24 @@
+[gd_resource type="Sky" load_steps=1 format=3 uid="//uid://sky_main"]
+
+[resource]
+type = 2
+radiance_size = 3
+irradiance_size = 32
+uniforms = {
+"sun_latitude": 0.6,
+"sun_longitude": 0.8,
+"sun_angular_radius": 0.009,
+"sun_color": Color(1, 0.95, 0.85, 1),
+"sun_intensity": 2.0,
+"sun_glow_size": 0.02,
+"sky_energy_multiplier": 1.0,
+"sky_tint": Color(0.5, 0.6, 0.8, 1),
+"ground_tint": Color(0.15, 0.12, 0.1, 1),
+"rayleigh": 0.8,
+"mie": 0.005,
+"absorption": Color(0.1, 0.15, 0.2, 1),
+"num_cascades": 4,
+"cascade_split": 0.98,
+"cascade_blend": 0.1,
+"shadow_bias": 0.005
+}

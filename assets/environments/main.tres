@@ -1,0 +1,59 @@
+[gd_resource type="Environment" load_steps=2 format=3 uid="//uid://env_main"]
+
+[ext_resource type="Sky" path="res://assets/environments/sky.tres" id="1_sky"]
+
+[resource]
+background_mode = 2
+background_sky = ExtResource("1_sky")
+background_energy = 0.3
+background_intensity = 1.0
+ambient_light_color = Color(0.15, 0.12, 0.2, 1)
+ambient_light_energy = 0.6
+ambient_light_sky_contribution = 0.5
+canvas_max_layer = 0
+canvas_modulate = Color(1, 1, 1, 1)
+ssao_enabled = false
+ssr_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+volumetric_fog_enabled = false
+fog_enabled = true
+fog_color = Color(0.12, 0.1, 0.18, 1)
+fog_sun_amount = 0.3
+fog_depth_begin = 20.0
+fog_depth_end = 80.0
+fog_height = 100.0
+fog_height_density = 0.1
+fog_aerial_perspective = true
+adjustment_enabled = true
+adjustment_brightness = 0.0
+adjustment_contrast = 1.05
+adjustment_saturation = 1.1
+adjustment_color_correction = Color(1, 0.98, 0.95, 1)
+tonemap_mode = 2
+tonemap_exposure = 1.0
+tonemap_white = 1.0
+auto_exposure_enabled = false
+auto_exposure_speed = 1.0
+auto_exposure_scale = 1.0
+auto_exposure_max_luminance = 100000.0
+auto_exposure_min_luminance = 0.01
+glow_enabled = true
+glow_intensity = 0.8
+glow_strength = 1.0
+glow_bicubic_upscale = true
+glow_levels = 7
+glow_bloom_threshold = 0.9
+glow_blend_mode = 0
+glow_hdr_bleed_threshold = 1.0
+glow_hdr_bleed_scale = 0.0
+glow_hdr_luminance_cap = 8.0
+dof_blur_enabled = false
+dof_blur_focal_distance = 10.0
+dof_blur_focal_region = 5.0
+dof_blur_far_transition = 5.0
+dof_blur_near_transition = 5.0
+dof_blur_far_amount = 1.0
+dof_blur_near_amount = 1.0
+dof_blur_quality = 1
+dof_blur_max_delta = 0.0

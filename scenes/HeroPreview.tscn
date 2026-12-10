@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="//uid://hero_preview"]
+
+[ext_resource path="res://scripts/gameplay/HeroPreview.gd" type="Script" id="1_preview"]
+
+[node name="HeroPreview" type="Node3D"]
+script = ExtResource("1_preview")
+
+[node name="ModelRoot" type="Node3D" parent="."]
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.7, 0.3, 0)
+light_color = Color(1, 0.95, 0.9, 1)
+light_energy = 2.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 1.5, 3.5)
+rotation = Vector3(-0.15, 0, 0)
+fov = 50
+near = 0.1

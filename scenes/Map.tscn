@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="//uid://d9e0f1a2b3c4d"]
+
+[ext_resource type="Script" path="res://scripts/gameplay/MapController.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/test_game.gd" type="Script" id="7_test"]
+[ext_resource path="res://scenes/Hero.tscn" type="PackedScene" id="2_hero"]
+[ext_resource path="res://scenes/Minion.tscn" type="PackedScene" id="3_minion"]
+[ext_resource path="res://scenes/Tower.tscn" type="PackedScene" id="4_tower"]
+[ext_resource path="res://scenes/Projectile.tscn" type="PackedScene" id="5_proj"]
+[ext_resource type="Environment" path="res://assets/environments/main.tres" id="6_env"]
+
+[node name="Map" type="Node3D"]
+script = ExtResource("1_map")
+
+[node name="TestGame" type="Node" parent="."]
+script = ExtResource("7_test")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(0, 50, 0)
+rotation = Vector3(-1.57, 0, 0)
+light_color = Color(1, 0.95, 0.9, 1)
+light_energy = 3.0
+light_size = 1.0
+shadow_enabled = true
+shadow_max_distance = 100.0
+shadow_normal_bias = 0.1
+shadow_bias = 0.005
+shadow_contact = 10.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+
+[node name="Heroes" type="Node3D" parent="."]
+
+[node name="CameraRig" type="Node3D" parent="."]
+
+[node name="CameraPivot" type="Node3D" parent="CameraRig"]
+position = Vector3(0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/CameraPivot"]
+position = Vector3(0, 12, 12)
+rotation = Vector3(-0.65, 0, 0)
+fov = 70
+near = 0.1
+far = 200
+environment = ExtResource("6_env")
+
+[node name="CameraSpring" type="SpringArm3D" parent="CameraRig/CameraPivot"]
+spring_length = 15.0
+margin = 1.0
+collision_layer = 2
+collision_mask = 2
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="SpectateUI" type="CanvasLayer" parent="."]

@@ -1,0 +1,226 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+run/main_scene="res://scenes/Proto.tscn"
+config/features=PackedStringArray("4.7")
+name="Mono3D Online"
+
+[autoload]
+
+DataManager="*res://scripts/core/DataManager.gd"
+NetworkManager="*res://scripts/network/NetworkManager.gd"
+GameState="*res://scripts/network/GameState.gd"
+AbilitySystem="*res://scripts/core/AbilitySystem.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/title="Mono3D Online"
+rendering/quality/filters/anisotropic_filter_level=16
+
+[editor]
+
+filesystem/metadata/editor_settings_version=4
+
+[input]
+
+move_up={
+"deadzone": 0.5,
+"events": [{
+"keycode": "W",
+"physical_keycode": "W",
+"type": "Key"
+}, {
+"axis": 1,
+"axis_value": -1,
+"type": "JoyAxis"
+}]
+}
+move_down={
+"deadzone": 0.5,
+"events": [{
+"keycode": "S",
+"physical_keycode": "S",
+"type": "Key"
+}, {
+"axis": 1,
+"axis_value": 1,
+"type": "JoyAxis"
+}]
+}
+move_left={
+"deadzone": 0.5,
+"events": [{
+"keycode": "A",
+"physical_keycode": "A",
+"type": "Key"
+}, {
+"axis": 0,
+"axis_value": -1,
+"type": "JoyAxis"
+}]
+}
+move_right={
+"deadzone": 0.5,
+"events": [{
+"keycode": "D",
+"physical_keycode": "D",
+"type": "Key"
+}, {
+"axis": 0,
+"axis_value": 1,
+"type": "JoyAxis"
+}]
+}
+skill_q={
+"deadzone": 0.5,
+"events": [{
+"keycode": "Q",
+"physical_keycode": "Q",
+"type": "Key"
+}]
+}
+skill_w={
+"deadzone": 0.5,
+"events": [{
+"keycode": "W",
+"physical_keycode": "W",
+"type": "Key"
+}]
+}
+skill_e={
+"deadzone": 0.5,
+"events": [{
+"keycode": "E",
+"physical_keycode": "E",
+"type": "Key"
+}]
+}
+skill_r={
+"deadzone": 0.5,
+"events": [{
+"keycode": "R",
+"physical_keycode": "R",
+"type": "Key"
+}]
+}
+basic_attack={
+"deadzone": 0.5,
+"events": [{
+"button_index": 0,
+"type": "MouseButton"
+}]
+}
+toggle_camera={
+"deadzone": 0.5,
+"events": [{
+"keycode": "Y",
+"physical_keycode": "Y",
+"type": "Key"
+}]
+}
+open_menu={
+"deadzone": 0.5,
+"events": [{
+"keycode": "Escape",
+"physical_keycode": "Escape",
+"type": "Key"
+}]
+}
+rank_up={
+"deadzone": 0.5,
+"events": [{
+"keycode": "Equal",
+"physical_keycode": "Equal",
+"type": "Key"
+}]
+}
+rank_down={
+"deadzone": 0.5,
+"events": [{
+"keycode": "Minus",
+"physical_keycode": "Minus",
+"type": "Key"
+}]
+}
+drink_toggle={
+"deadzone": 0.5,
+"events": [{
+"keycode": "F",
+"physical_keycode": "F",
+"type": "Key"
+}]
+}
+self_damage={
+"deadzone": 0.5,
+"events": [{
+"keycode": "H",
+"physical_keycode": "H",
+"type": "Key"
+}]
+}
+secret_t={
+"deadzone": 0.5,
+"events": [{
+"keycode": "T",
+"physical_keycode": "T",
+"type": "Key"
+}]
+}
+spectate_left={
+"deadzone": 0.5,
+"events": [{
+"keycode": "Left",
+"physical_keycode": "Left",
+"type": "Key"
+}]
+}
+spectate_right={
+"deadzone": 0.5,
+"events": [{
+"keycode": "Right",
+"physical_keycode": "Right",
+"type": "Key"
+}]
+}
+spectate_stop={
+"deadzone": 0.5,
+"events": [{
+"keycode": "Space",
+"physical_keycode": "Space",
+"type": "Key"
+}]
+}
+
+[network]
+
+network/limits/packet_peer/max_packet_size=16384
+
+[physics]
+
+physics/2d/default_gravity=980
+physics/3d/default_gravity=9.8
+physics/common/physics_ticks_per_second=60
+
+[plugins]
+
+enabled_plugins=PackedStringArray("res://addons/godot_ai_bridge/plugin.cfg")
+
+[rendering]
+
+rendering/renderer/rendering_method="mobile"
+rendering/environment/defaults/default_clear_color=Color(0.08, 0.06, 0.12, 1)
+rendering/lights_and_shadows/use_physical_light_units=false
+rendering/shaders/shader_cache_mode=2

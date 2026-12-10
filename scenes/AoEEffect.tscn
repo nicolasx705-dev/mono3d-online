@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="//uid://e6f7g8h9i0j1k"]
+
+[ext_resource type="Script" path="res://scripts/gameplay/AoEEffect.gd" id="1_aoe"]
+
+[node name="AoEEffect" type="Node3D"]
+script = ExtResource("1_aoe")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+
+[node name="Particles" type="GPUParticles3D" parent="."]

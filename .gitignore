@@ -1,0 +1,25 @@
+# Godot
+.godot/
+*.import
+*.translation
+*.uid
+export/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Builds
+*.exe
+*.pck
+*.wasm
+*.js
+*.html
+*.data

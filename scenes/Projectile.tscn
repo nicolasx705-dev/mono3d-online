@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="//uid://c4d5e6f7g8h9i"]
+
+[ext_resource type="Script" path="res://scripts/gameplay/Projectile.gd" id="1_proj"]
+
+[node name="Projectile" type="Node3D"]
+script = ExtResource("1_proj")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+
+[node name="Trail" type="CPUParticles3D" parent="."]
